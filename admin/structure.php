@@ -145,7 +145,7 @@
             <div class="form-group row">
               <label for="" class="col-sm-2 col-form-label">รหัสโครงสร้าง </label>
               <div class="col-sm-10">
-                <input type="text" name="st_code" class="form-control" id="st_code" placeholder="" value="">
+                <input required type="text" name="st_code" class="form-control" id="st_code" placeholder="" value="">
               </div>
             </div>
            
@@ -153,7 +153,14 @@
             <div class="form-group row">
               <label for="" class="col-sm-2 col-form-label">ชื่อโครงสร้าง </label>
               <div class="col-sm-10">
-                <input type="text" name="st_name" class="form-control" id="st_name" placeholder="" value="">
+                <input required type="text" name="st_name" class="form-control" id="st_name" placeholder="" value="">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label for="" class="col-sm-2 col-form-label">ชื่อย่อโครงสร้าง </label>
+              <div class="col-sm-10">
+                <input required type="text" name="st_shortname" class="form-control" id="st_shortname" placeholder="" value="">
               </div>
             </div>
             

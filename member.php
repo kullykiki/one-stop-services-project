@@ -33,7 +33,7 @@
                 INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
                 INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
                 INNER JOIN type_tbl AS t ON p.t_id = t.t_id
-                ORDER BY t.t_code ASC
+                ORDER BY st.st_code ASC
                 ");
               $query_personal->execute();
               $result_personal = $query_personal->fetchAll();
@@ -73,6 +73,13 @@
               </tbody>
             </table>
 
+            <div class="float-right d-none d-sm-block">
+            <h1><br></h1>
+                    <?php
+                        echo "<b>จำนวนครั้งที่เข้ารับชม</b>"."<b> ".$_SESSION['countview']." ครั้ง</b>";
+                    ?>    
+            </div>
+
             <?php if(isset($_GET['d'])){ ?>
             <div class="flash-data" data-flashdata="<?php echo $_GET['d'];?>"></div>
             <?php } ?>
@@ -81,7 +88,7 @@
             e.preventDefault();
             const href = $(this).attr('href')
             Swal.fire({
-            imageUrl: 'logo_fordev22_2.png',
+            imageUrl: 'img1.png',
             imageWidth: 250,
             //imageHeight: 100,
             title: 'Are you sure to delete?',
@@ -109,9 +116,6 @@
             }
             </script>
 
-
-            
-      
           </div>
           
         </div>

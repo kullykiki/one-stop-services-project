@@ -1,0 +1,109 @@
+/* ปรับแต่ง Nav Items - สถานะปกติ */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link {
+    background: transparent !important;
+    color: #495057 !important; /* สีเทาเข้มสำหรับข้อความ */
+    border-radius: 10px !important;
+    margin: 0.2rem 0.5rem !important;
+    padding: 0.8rem 1rem !important;
+    transition: all 0.3s ease !important;
+    border: 1px solid transparent !important;
+    font-weight: 500 !important;
+    position: relative !important;
+}
+
+/* ปรับแต่ง Nav Items - เมื่อ Hover (แก้ไขใหม่) */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #ffffff !important; /* เปลี่ยนเป็นสีขาวเพื่อให้อ่านง่าย */
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ปรับแต่ง Nav Items - สถานะ Active (แก้ไขใหม่) */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #ffffff !important; /* เปลี่ยนเป็นสีขาวเพื่อให้อ่านง่าย */
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ปรับแต่ง Icons - สถานะปกติ */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link .nav-icon {
+    color: #667eea !important; /* สีไอคอนในสถานะปกติ */
+    margin-right: 0.5rem !important;
+    transition: all 0.3s ease !important;
+}
+
+/* ปรับแต่ง Icons - เมื่อ Hover และ Active (แก้ไขใหม่) */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover .nav-icon,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active .nav-icon {
+    color: #ffffff !important; /* เปลี่ยนเป็นสีขาวเพื่อให้เห็นชัดเจน */
+}
+
+/* เพิ่มเติม: ปรับแต่งสำหรับ Text ใน p tag */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover p,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover p,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active p,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active p {
+    color: #ffffff !important; /* ให้แน่ใจว่าข้อความใน p tag เป็นสีขาว */
+}
+
+/* เอฟเฟกต์เพิ่มเติมสำหรับการเปลี่ยนสถานะ */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 0 3px 3px 0;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover::before,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active::before {
+    transform: scaleY(1);
+}
+
+/* เพิ่มเติม: ปรับแต่ง Nav Header ให้อ่านง่าย */
+.nav-header {
+    background: rgba(102, 126, 234, 0.1) !important;
+    color: #667eea !important;
+    font-weight: 600 !important;
+    padding: 1rem !important;
+    margin: 0.5rem 0 !important;
+    border-radius: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Alternative: หากต้องการใช้สี contrast สูงกว่า */
+/* สามารถเปลี่ยนสี hover เป็นสีอื่นๆ เช่น */
+/*
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover {
+    background: #2c3e50 !important;
+    color: #ecf0f1 !important;
+}
+*/
+
+/* หรือใช้สีที่ contrast สูงกว่า */
+/*
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover {
+    background: #34495e !important;
+    color: #ffffff !important;
+}
+*/

@@ -1,0 +1,29 @@
+docker/.env
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs / runtime
+*.log
+*.tmp
+*.swp
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# PHP artifacts
+vendor/bin/
+
+# App runtime uploads/cache
+mem_img/*
+!mem_img/.gitkeep
+
+# Local backups / docs not required for deploy
+Backup_database/
+sourcecode_backup/
+review ตัวระบบ/
+Manual/

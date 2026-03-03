@@ -3,9 +3,9 @@
 
   <footer class="main-footer">
     <div class="float-right d-none d-sm-block">
-      <b></b> 
+      <b>Version 2.10</b>
     </div>
-      <strong>Copyright &copy; 2022 ระบบจัดการสิทธิสำนักงานการตรวจเงินแผ่นดิน. All rights
+    <strong>Copyright &copy; 2024 Report System ระบบจัดการสิทธ์สำนักงานการตรวจเงินแผ่นดิน</a>.</strong> All rights
     reserved.
   </footer>
 
@@ -55,8 +55,6 @@
 <script src="../assets/demo.js"></script>
 <!-- AdminLTE for demo purposes -->
 <!-- <script src="assets/dist/js/demo.js"></script> -->
-<!-- http://fordev22.com/ -->
-
 
 <script>
   $(document).ready(function () {
@@ -65,9 +63,29 @@
     //Initialize Select2 Elements
     $('.select2').select2({
       theme: 'bootstrap4'
-    })
-  })
+    });
+
+    // เมื่อกดปุ่มส่งฟอร์ม ให้ทำการตรวจสอบความสมบูรณ์ของ select2
+    $('form').on('submit', function () {
+      $('.select2[required]').each(function () {
+        const select2Element = $(this);
+
+        if (select2Element.val() === '') {
+          select2Element.addClass('is-invalid');
+          select2Element.next('.invalid-feedback').show();
+        } else {
+          select2Element.removeClass('is-invalid');
+          select2Element.next('.invalid-feedback').hide();
+        }
+      });
+    });
+  });
 </script>
+
+
+
+
+
 
 <!-- <script>
 $(function() {
@@ -96,7 +114,7 @@ $(function() {
   $(function () {
     $("#example1").DataTable({
       "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      "buttons": ["copy", "excel", "print", "colvis"],
       "order": [
             [0, "asc"]
         ],
@@ -332,3 +350,4 @@ admin_add
 })
 </script>
 <?php } ?>
+

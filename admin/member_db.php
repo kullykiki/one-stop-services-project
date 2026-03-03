@@ -1,4 +1,5 @@
-<?php 
+<?php
+session_start();
 include('../condb.php');
 
 // echo "<pre>";
@@ -29,6 +30,7 @@ if ($member == "add") {
 	$t_id = $_POST['t_id'];
 	$s_id = $_POST['s_id'];
 	$tp_id = $_POST['tp_id'];
+	$p_serial_number = $_POST['p_serial_number'];
 	$p_title_name = $_POST['p_title_name'];
 	$p_status = $_POST['p_status'];
 	$p_name = $_POST['p_name'];
@@ -38,13 +40,14 @@ if ($member == "add") {
 	$p_username = $_POST['p_username'];
 	$p_password = $_POST['p_password'];
 	//sql insert
-    $q_mem = $conn->prepare("INSERT INTO personal_tbl (st_id, t_id, s_id, tp_id, p_title_name, p_name, p_surname, p_position, p_email, p_username, p_password, p_status)
-    						VALUES (:st_id, :t_id, :s_id, :tp_id, :p_title_name, :p_name, :p_surname, :p_position, :p_email, :p_username, :p_password, :p_status)");
+    $q_mem = $conn->prepare("INSERT INTO personal_tbl (st_id, t_id, s_id, tp_id, p_serial_number ,p_title_name, p_name, p_surname, p_position, p_email, p_username, p_password, p_status)
+    						VALUES (:st_id, :t_id, :s_id, :tp_id, :p_serial_number, :p_title_name, :p_name, :p_surname, :p_position, :p_email, :p_username, :p_password, :p_status)");
     
     $q_mem->bindParam(':st_id', $st_id , PDO::PARAM_INT);
     $q_mem->bindParam(':t_id', $t_id , PDO::PARAM_INT);
     $q_mem->bindParam(':s_id', $s_id , PDO::PARAM_INT);
     $q_mem->bindParam(':tp_id', $tp_id , PDO::PARAM_INT);
+	$q_mem->bindParam(':p_serial_number', $p_serial_number , PDO::PARAM_STR);
     $q_mem->bindParam(':p_title_name', $p_title_name , PDO::PARAM_STR);
     $q_mem->bindParam(':p_name', $p_name , PDO::PARAM_STR);
     $q_mem->bindParam(':p_surname', $p_surname , PDO::PARAM_STR);
@@ -58,17 +61,32 @@ if ($member == "add") {
     $result_mem = $q_mem->execute();
 
     if($result_mem){
-	echo "<script type='text/javascript'>";
-	//echo "alert('เพิ่มข้อมูลเรียบร้อย');";
-	echo "window.location = 'member.php?mem_add=mem_add'; ";
-	echo "</script>";
+		if ($_SESSION['ref_l_id'] == 1){
+			echo "<script type='text/javascript'>";
+			//echo "alert('เพิ่มข้อมูลเรียบร้อย');";
+			echo "window.location = 'member.php?mem_add=mem_add'; ";
+			echo "</script>";
+		}else{
+			
+			echo "<script type='text/javascript'>";
+			//echo "alert('เพิ่มข้อมูลเรียบร้อย');";
+			echo "window.location = 'member_struct.php?mem_add=mem_add'; ";
+			echo "</script>";
+		}
 	}else{
-	echo "<script type='text/javascript'>";
-	echo "window.location = 'mem.php?mem_add_error=mem_add_error'; ";
-	echo "</script>";
+		if ($_SESSION['ref_l_id'] == 1){
+			echo "<script type='text/javascript'>";
+			echo "window.location = 'member.php?mem_add_error=mem_add_error'; ";
+			echo "</script>";
+		}else{
+			echo "<script type='text/javascript'>";
+			echo "window.location = 'member_struct.php?mem_add_error=mem_add_error'; ";
+			echo "</script>";
+		}
 	}
 
-}elseif ($member == "edit") {
+
+}else if ($member == "edit") {
 	echo "<pre>";
 	print_r($_POST);
 	echo "</pre>";
@@ -78,6 +96,7 @@ if ($member == "add") {
 	$t_id = $_POST['t_id'];
 	$s_id = $_POST['s_id'];
 	$tp_id = $_POST['tp_id'];
+	$p_serial_number = $_POST['p_serial_number'];
 	$p_title_name = $_POST['p_title_name'];
 	$p_name = $_POST['p_name'];
 	$p_surname = $_POST['p_surname'];
@@ -89,12 +108,13 @@ if ($member == "add") {
 
 
  	//sql update
-	$q_mem = $conn->prepare("UPDATE personal_tbl SET st_id=:st_id, t_id=:t_id, s_id=:s_id, tp_id=:tp_id, p_title_name=:p_title_name, p_name=:p_name, p_surname=:p_surname, p_position=:p_position, p_email=:p_email, p_username=:p_username, p_password=:p_password, p_status=:p_status  WHERE p_id=:p_id");
+	$q_mem = $conn->prepare("UPDATE personal_tbl SET st_id=:st_id, t_id=:t_id, s_id=:s_id, tp_id=:tp_id, p_serial_number=:p_serial_number, p_title_name=:p_title_name, p_name=:p_name, p_surname=:p_surname, p_position=:p_position, p_email=:p_email, p_username=:p_username, p_password=:p_password, p_status=:p_status  WHERE p_id=:p_id");
 	$q_mem->bindParam(':p_id', $p_id , PDO::PARAM_INT);
 	$q_mem->bindParam(':st_id', $st_id , PDO::PARAM_INT);
     $q_mem->bindParam(':t_id', $t_id , PDO::PARAM_INT);
     $q_mem->bindParam(':s_id', $s_id , PDO::PARAM_INT);
     $q_mem->bindParam(':tp_id', $tp_id , PDO::PARAM_INT);
+	$q_mem->bindParam(':p_serial_number', $p_serial_number , PDO::PARAM_STR);
     $q_mem->bindParam(':p_title_name', $p_title_name , PDO::PARAM_STR);
     $q_mem->bindParam(':p_name', $p_name , PDO::PARAM_STR);
     $q_mem->bindParam(':p_surname', $p_surname , PDO::PARAM_STR);
@@ -136,16 +156,14 @@ if ($member == "add") {
 	$q_mem = $conn->prepare('DELETE FROM personal_tbl WHERE p_id=:p_id');
 	$q_mem->bindParam(':p_id', $p_id , PDO::PARAM_INT);
 	$q_mem->execute();
-
-	echo "<script type='text/javascript'>";
-	echo "window.location = 'member.php?mem_del=mem_del'; ";
-	echo "</script>";
-	
-
-	
+	if ($_SESSION['ref_l_id'] == 1){
+		echo "<script type='text/javascript'>";
+		echo "window.location = 'member.php?mem_del=mem_del'; ";
+		echo "</script>";
+	}else{
+		echo "<script type='text/javascript'>";
+		echo "window.location = 'member_struct.php?mem_del=mem_del'; ";
+		echo "</script>";
+	}
 }
-//exit();
-
-
-
 ?>

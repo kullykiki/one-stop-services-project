@@ -89,7 +89,7 @@ $menu = "admin"
                   <div class="form-group row">
                     <label for="" class="col-sm-2 col-form-label">Username </label>
                     <div class="col-sm-10">
-                      <input type="text" name="mem_username" class="form-control" id="mem_username" placeholder="" readonly value="<?php echo $row_p['mem_username'];?>">
+                      <input type="text" name="mem_username" class="form-control" id="mem_username" placeholder="" value="<?php echo $row_p['mem_username'];?>">
                     </div>
                   </div>
 
@@ -99,7 +99,35 @@ $menu = "admin"
                       <input type="text" name="mem_password" class="form-control" id="mem_password" placeholder="ใส่รหัสผ่านก่อนกดบันทึก" required="" value="" required>
                     </div>
                   </div>
+                  
+                  <div class="form-group row">
+                            <label for="" class="col-sm-2 col-form-label">สำนัก </label>
+                                      <div class="col-sm-6">
 
+                                        <?php
+                                        //คิวรี่ข้อมูลมาแสดงในตาราง
+                                        
+                                        $q_st_2 = $conn->prepare("
+                                          SELECT* FROM structure_tbl");
+                                        $q_st_2->execute();
+                                        $r_st_2 = $q_st_2->fetchAll();
+                                      
+                                        ?>  
+                                        
+                                        <select name="st_id_2" class="form-control select2" required>
+                                          
+                                        <option value="" disabled selected>-เลือกโครงสร้างสำนัก-</option>
+
+                                        <?php foreach ($r_st_2 as $rst_2) {?>
+                                            
+                                          <option value="<?php echo $rst_2['st_id'];?>"><?php echo $rst_2['st_name'];?></option>
+
+                                        <?php }?>
+                                          
+                                        </select>
+                                        
+                                      </div>
+                            </div>
 
                   <div class="form-group row">
                     <label for="" class="col-sm-2 col-form-label">img</label>
@@ -207,13 +235,10 @@ $menu = "admin"
     //   "ordering": true,
     //   "info": true,
     //   "autoWidth": false,
-    // http://fordev22.com/
+    // 
     // });
   });
 </script>
   
 </body>
 </html>
-
-
-<!-- http://fordev22.com/ -->

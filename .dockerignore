@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+.DS_Store
+
+node_modules
+vendor/bin
+
+Backup_database
+sourcecode_backup
+review ตัวระบบ
+Manual
+
+docker/.env

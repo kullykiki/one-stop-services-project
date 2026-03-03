@@ -57,6 +57,13 @@
                     </div>
                   </div>
 
+                  <div class="form-group row">
+                    <label for="" class="col-sm-2 col-form-label">ชื่อย่อ </label>
+                    <div class="col-sm-10">
+                      <input type="text" name="st_shortname" class="form-control" id="st_shortname" placeholder="" value="<?php echo $row_structure['st_shortname'];?>">
+                    </div>
+                  </div>
+
 
            
 

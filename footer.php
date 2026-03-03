@@ -3,9 +3,9 @@
 
   <footer class="main-footer">
     <div class="float-right d-none d-sm-block">
-      <b></b>
+      <b>Version 1.10</b>
     </div>
-      <strong>Copyright &copy; 2022 ระบบจัดการสิทธิสำนักงานการตรวจเงินแผ่นดิน.</strong> All rights
+    <strong>Copyright &copy; 2024 Report System ระบบจัดการสิทธ์สำนักงานการตรวจเงินแผ่นดิน</a>.</strong> All rights
     reserved.
   </footer>
 
@@ -95,7 +95,7 @@ $(function() {
   $(function () {
     $("#example1").DataTable({
       "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      /*"buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],*/
       "order": [
             [0, "asc"]
         ],

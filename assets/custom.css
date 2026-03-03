@@ -1,0 +1,413 @@
+/* ====== Custom CSS for AdminLTE Dashboard ====== */
+body {
+    /*background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);*/
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    
+}
+
+.content-wrapper {
+    background: transparent !important;
+}
+
+/* ====== การปรับแต่ง Card หลัก ====== */
+.card {
+    border-radius: 20px !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    border-radius: 20px 20px 0 0 !important;
+    border: none !important;
+    padding: 1.5rem !important;
+}
+
+.card-title {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+    padding: 2rem !important;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 0 0 20px 20px;
+}
+
+/* ====== การปรับแต่ง Highcharts Container ====== */
+#container {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+    margin: 20px 0 !important;
+}
+
+/* ====== การปรับแต่ง DataTable ====== */
+.table {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+    border: none !important;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    border: none !important;
+    padding: 1rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.table tbody td {
+    padding: 1rem !important;
+    border-color: rgba(102, 126, 234, 0.1) !important;
+    vertical-align: middle !important;
+    transition: all 0.3s ease !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(102, 126, 234, 0.05) !important;
+    transform: scale(1.01) !important;
+}
+
+.table tbody tr:hover td {
+    color: #667eea !important;
+    font-weight: 500 !important;
+}
+
+/* ====== การปรับแต่ง DataTables Controls ====== */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 1rem !important;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 25px !important;
+    border: 2px solid #667eea !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+    border-color: #764ba2 !important;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 15px !important;
+    border: 2px solid #667eea !important;
+    padding: 0.3rem 0.8rem !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 50% !important;
+    margin: 0 2px !important;
+    transition: all 0.3s ease !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    transform: scale(1.1) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* ====== การปรับแต่ง Footer ====== */
+.main-footer {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    border-top: 3px solid #667eea !important;
+    border-radius: 20px 20px 0 0 !important;
+    margin-top: 2rem !important;
+    padding: 1.5rem !important;
+}
+
+.float-right {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 15px !important;
+    font-weight: 600 !important;
+    margin-top: 1rem !important;
+    display: inline-block !important;
+}
+
+/* ====== เอฟเฟกต์สำหรับ Content Header ====== */
+.content-header {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 15px !important;
+    margin-bottom: 1rem !important;
+}
+
+/* ====== Animation เพิ่มเติม ====== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.table tbody tr {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* ====== Responsive Design ====== */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem !important;
+    }
+    
+    #container {
+        padding: 15px !important;
+        margin: 15px 0 !important;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 0.8rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ====== เอฟเฟกต์เพิ่มเติมสำหรับ Chart ====== */
+.highcharts-container {
+    border-radius: 15px !important;
+    overflow: hidden !important;
+}
+
+.highcharts-background {
+    fill: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ====== การปรับแต่ง Sidebar ให้อ่านง่ายขึ้น ====== */
+.main-sidebar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    overflow: hidden !important;
+}
+
+.sidebar {
+    max-height: calc(100vh - 56px);  /* ลบความสูง header ออกถ้ามี */
+    overflow-y: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ปรับแต่ง Brand Link */
+.brand-link {
+    background: rgba(86, 86, 236, 0.95) !important;
+    color: white !important;
+    padding: 1rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.brand-text {
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* ปรับแต่ง Nav Header */
+.nav-header {
+    background: rgba(102, 126, 234, 0.1) !important;
+    color: #667eea !important;
+    font-weight: 600 !important;
+    padding: 1rem !important;
+    margin: 0.5rem 0 !important;
+    border-radius: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+
+
+/* ปรับแต่ง Nav Items - เมื่อ Hover (แก้ไขใหม่) */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #ffffff !important; /* เปลี่ยนเป็นสีขาวเพื่อให้อ่านง่าย */
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ปรับแต่ง Nav Items - สถานะ Active */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ปรับแต่ง Icons */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link .nav-icon {
+    color: #667eea !important; /* สีไอคอนในสถานะปกติ */
+    margin-right: 0.5rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover .nav-icon,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active .nav-icon,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active .nav-icon {
+    color: white !important; /* สีไอคอนเมื่อ hover หรือ active */
+}
+
+/* เอฟเฟกต์เพิ่มเติมสำหรับการเปลี่ยนสถานะ */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 0 3px 3px 0;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link:hover::before,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active::before,
+.sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link.active::before {
+    transform: scaleY(1);
+}
+
+/* ปรับแต่ง Sidebar โดยรวม */
+.sidebar {
+    padding-top: 1rem !important;
+}
+
+/* ปรับแต่ง HR */
+.sidebar hr {
+    border-color: rgba(102, 126, 234, 0.2) !important;
+    margin: 1rem 0 !important;
+}
+
+/* ====== การปรับแต่ง Navbar ====== */
+.main-header {
+    background: rgba(86, 86, 236, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    border-bottom: 3px solid #667eea !important;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #dde0ed !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+    color: #764ba2 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ====== เอฟเฟกต์ Loading สำหรับ Chart ====== */
+.loading-chart {
+    position: relative;
+}
+
+.loading-chart::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ====== เอฟเฟกต์ Pulse สำหรับข้อมูลใหม่ ====== */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ====== Custom Scrollbar ====== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* ====== Responsive Design สำหรับ Sidebar ====== */
+@media (max-width: 768px) {
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link,
+    .sidebar-dark-gray .nav-sidebar > .nav-item > .nav-link {
+        padding: 0.6rem 0.8rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+    

@@ -1,111 +1,192 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>ระบบจัดการสิทธิสำนักงานการตรวจเงินแผ่นดิน</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="" href="assets/img/img1.png" />
-  <!-- Font Awesome -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ระบบบริหารจัดการสิทธิหน่วยงาน สตง.</title>
+    <link rel="icon" type="image/png" href="assets/img/img1.png" />
+    
+    <!-- Bootstrap 4 -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <!-- Google Font: Kanit -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="assets/icheck-bootstrap.min.css">
-
-  <!-- Theme style -->
-  <link rel="stylesheet" href="assets/adminlte.min.css">
-
-  <!-- Google Font: Source Sans Pro -->
-  <link href="https://fonts.googleapis.com/css?family=Kanit:400" rel="stylesheet">
-
-
-  
+    <!-- Bootstrap 4 -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    
+	<!-- Custom CSS -->
+	<link rel ="stylesheet" href="assets/login.css">
+    
 </head>
-
-<style>
-  .hold-transition{
-    /*background-color: #222;*/
-    background-image: url("");
-    background-repeat: no-repeat;
-
-     background-size: 100% ;
-  }
-  .login-card-body{
-    /*background-color: #222;
-    opacity: 0.5;*/
-  }
-body  {
-  background-image: url("paper.gif");
-  background-color: #222;
-  
-}
-</style>
-
-<body class="hold-transition login-page">
-<div class="login-box">
-  <div class="login-logo">
-   
-  </div>
-  <!-- /.login-logo -->
-  <div class="card">
-    <div class="card-body login-card-body">
-      <center><img width="150 px" src="img1.png"><br>
-    <h3><b>ระบบจัดการสิทธิสำนักงานการตรวจเงินแผ่นดิน  </b></h3> <br><h4>Please Login</h4></center><br>
-     <!--  <p class="login-box-msg">เข้าสู่ระบบ</p> -->
-
-      <form action="chk_login.php" method="post">
-        <div class="input-group mb-3">
-          <input type="text" class="form-control" name="mem_username" id="mem_username" placeholder="Username">
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-user text-primary"></span>
-            </div>
-          </div>
+<body>
+    <div class="login-container">
+        <div class="decorative-elements">
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
         </div>
         
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" name="mem_password" id="mem_password" placeholder="Password">
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock text-primary"></span>
+        <div class="login-left">
+            <div class="logo-container">
+                <span class="company__logo">
+                    <img src="img1.png" alt="ตราสัญลักษณ์ สตง.">
+                </span>
+                <h3 class="company_title">ระบบบริหารจัดการสิทธิหน่วยงาน สตง.</h3>
             </div>
-          </div>
         </div>
         
-        <div class="social-auth-links text-center mb-3">
-          <button type="submit" class="btn btn-primary btn-block">Login</button>
-          <!-- <a href="#" class="btn btn-block btn-danger">
-            <i class="fab fa-google-plus mr-2"></i>
-          </a> -->
+        <div class="login-right">
+            <div class="login-header">
+                <h2 class="login-title">เข้าสู่ระบบ</h2>
+                <p class="login-subtitle">กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบ</p>
+            </div>
+            
+            <div class="login_form">
+                <div id="error-message" class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    กรุณากรอกชื่อผู้ใช้และรหัสผ่าน
+                </div>
+                
+                <form action="chk_login.php" method="post" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="mem_username">ชื่อผู้ใช้</label>
+                        <div class="input-container">
+                            <input type="text" 
+                                   class="form__input" 
+                                   name="mem_username" 
+                                   id="mem_username" 
+                                   placeholder="กรุณากรอกชื่อผู้ใช้"
+                                   autocomplete="username">
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mem_password">รหัสผ่าน</label>
+                        <div class="input-container">
+                            <input type="password" 
+                                   class="form__input" 
+                                   name="mem_password" 
+                                   id="mem_password" 
+                                   placeholder="กรุณากรอกรหัสผ่าน"
+                                   autocomplete="current-password">
+                            <i class="fas fa-lock input-icon"></i>
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                        เข้าสู่ระบบ
+                    </button>
+                </form>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPassword()">ลืมรหัสผ่าน?</a>
+                </div>
+            </div>
         </div>
-      </form>
-
-      
-      <!-- /.social-auth-links -->
-
-      
     </div>
-    <!-- /.login-card-body -->
 
-  </div>
+    
 
-</div>
-<!-- /.login-box -->
-
-
-
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('mem_password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showForgotPassword() {
+            alert('กรุณาติดต่อผู้ดูแลระบบเพื่อขอรีเซ็ตรหัสผ่าน');
+        }
+        
+        // Enhanced form validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const username = document.getElementById('mem_username').value.trim();
+            const password = document.getElementById('mem_password').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (!username || !password) {
+                e.preventDefault();
+                showError('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน');
+                return;
+            }
+            
+            if (username.length < 3) {
+                e.preventDefault();
+                showError('ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร');
+                return;
+            }
+            
+            if (password.length < 4) {
+                e.preventDefault();
+                showError('รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.classList.add('btn-loading');
+            submitBtn.disabled = true;
+            
+            // Note: In real implementation, the form will submit to chk_login.php
+            // This is just for demo purposes
+            setTimeout(() => {
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.disabled = false;
+            }, 3000);
+        });
+        
+        // Add smooth focus transitions
+        document.querySelectorAll('.form__input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+        
+        // Auto-focus on username field
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('mem_username').focus();
+        });
+        
+        // Enter key navigation
+        document.getElementById('mem_username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('mem_password').focus();
+            }
+        });
+    </script>
 </body>
-
-
-<!-- jQuery -->
-<script src="assets/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="assets/bootstrap.bundle.min.js"></script>
-
-
 </html>

@@ -1,6 +1,5 @@
 <?php $menu = "index";?>
 
-
 <?php include("header.php"); ?>
 <!-- Content Header (Page header) -->
 <section class="content-header">
@@ -14,7 +13,6 @@
       <div class="card-header ">
         <h3 class="card-title">จำนวนสิทธิทั้งหมด</h3>
         <div align="right">
-  
         </div>
       </div>
       <br>
@@ -31,7 +29,7 @@
             <?php
               //คิวรี่ข้อมูลมาแสดงในตาราง
               $query_personal = $conn->prepare("
-                SELECT  t.t_code, t.t_name, COUNT(t.t_name) AS All_name
+                                SELECT  t.t_code, t.t_name, COUNT(*) AS All_name
 
                 FROM personal_tbl AS p
                 INNER JOIN status_tbl AS s ON p.s_id = s.s_id
@@ -39,8 +37,8 @@
                 INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
                 INNER JOIN type_tbl AS t ON p.t_id = t.t_id
                 WHERE p.p_status = 'a'
-                GROUP BY t.t_code
-                
+                GROUP BY t.t_code, t.t_name
+                ORDER BY All_name DESC
                 ");
               $query_personal->execute();
               $result_personal = $query_personal->fetchAll();
@@ -77,127 +75,285 @@
                           </tbody>
                   </table>
 
+                  <div class="float-right d-none d-sm-block">
+                    <?php
+                      include("countview.php");
+                      $_SESSION['countview'];
+                    ?>    
+                  </div>
 
-                  <script>
+                <script>
 
                   
                   $(function () {
-                      
-                      $('#container').highcharts({
-                          data: {
-                              table: 'datatable',
+    
+                            $('#container').highcharts({
+                                data: {
+                                    table: 'datatable',
+                                },
 
-                          },
+                                credits: {
+                                    text: 'กลุ่มข้อมูลและมาตรฐานข้อมูลดิจิทัล',
+                                    style: {
+                                        color: '#667eea',
+                                        fontSize: '12px'
+                                    }
+                                },
 
-                          credits: {
-                              text: 'กลุ่มพัฒนาข้อมูลสารสนเทศ',
-                              //color: '#fff',
-                          //enabled: false
-                            },
+                                chart: {
+                                    type: 'column',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                    borderRadius: 15,
+                                    style: {
+                                        fontFamily: 'Kanit, sans-serif'
+                                    },
+                                    animation: {
+                                        duration: 1000,
+                                        easing: 'easeOutQuart'
+                                    }
+                                },
 
+                                title: {
+                                    text: 'Dashboard แสดงสิทธิทั้งหมด',
+                                    style: {
+                                        color: '#333',
+                                        fontSize: '24px',
+                                        fontWeight: 'bold',
+                                        fontFamily: 'Kanit, sans-serif'
+                                    },
+                                    margin: 30
+                                },
 
+                                plotOptions: {
+                                    series: {
+                                        colorByPoint: true,
+                                        borderWidth: 0,
+                                        borderRadius: 8,
+                                        dataLabels: {
+                                            enabled: true,
+                                            style: {
+                                                color: '#333',
+                                                fontSize: '14px',
+                                                fontWeight: 'bold',
+                                                textOutline: '1px contrast'
+                                            },
+                                            formatter: function() {
+                                                return '<b>' + this.y + '</b>';
+                                            }
+                                        },
+                                        animation: {
+                                            duration: 1500,
+                                            easing: 'easeOutBounce'
+                                        },
+                                        point: {
+                                            events: {
+                                                mouseOver: function() {
+                                                    this.graphic.animate({
+                                                        scaleX: 1.1,
+                                                        scaleY: 1.1
+                                                    }, 200);
+                                                },
+                                                mouseOut: function() {
+                                                    this.graphic.animate({
+                                                        scaleX: 1,
+                                                        scaleY: 1
+                                                    }, 200);
+                                                }
+                                            }
+                                        }
+                                    },
+                                    column: {
+                                        shadow: {
+                                            color: 'rgba(0, 0, 0, 0.15)',
+                                            offsetX: 2,
+                                            offsetY: 2,
+                                            opacity: 0.5,
+                                            width: 5
+                                        }
+                                    }
+                                },
 
-                          chart: {
-                              type: 'column', // column, line, pie, areaspline
-                              //backgroundColor: '#2b3034',
-                          },
-                          title: {
-                              text: 'Dashboard แสดงสิทธิทั้งหมด',
-                                style: {
-                              //color: '#fff'
-                              
-                                }
+                                // Modern gradient colors
+                                colors: [
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#4FC3F7'],
+                                            [1, '#29B6F6']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#81C784'],
+                                            [1, '#66BB6A']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#FFB74D'],
+                                            [1, '#FFA726']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#F06292'],
+                                            [1, '#EC407A']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#7986CB'],
+                                            [1, '#5C6BC0']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#A1887F'],
+                                            [1, '#8D6E63']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#90A4AE'],
+                                            [1, '#78909C']
+                                        ]
+                                    },
+                                    {
+                                        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                                        stops: [
+                                            [0, '#CE93D8'],
+                                            [1, '#BA68C8']
+                                        ]
+                                    }
+                                ],
 
-                          },
+                                xAxis: {
+                                    labels: {
+                                        style: {
+                                            color: '#666',
+                                            fontSize: '12px',
+                                            fontFamily: 'Kanit, sans-serif'
+                                        }
+                                    },
+                                    title: {
+                                        text: 'ชื่อสิทธิ',
+                                        style: {
+                                            color: '#667eea',
+                                            fontWeight: 'bold',
+                                            fontSize: '14px',
+                                            fontFamily: 'Kanit, sans-serif'
+                                        }
+                                    },
+                                    gridLineColor: 'rgba(102, 126, 234, 0.1)',
+                                    lineColor: 'rgba(102, 126, 234, 0.3)',
+                                    tickColor: 'rgba(102, 126, 234, 0.3)'
+                                },
 
-                          plotOptions: {
+                                yAxis: {
+                                    labels: {
+                                        style: {
+                                            color: '#666',
+                                            fontSize: '12px',
+                                            fontFamily: 'Kanit, sans-serif'
+                                        }
+                                    },
+                                    allowDecimals: false,
+                                    title: {
+                                        text: 'จำนวน',
+                                        style: {
+                                            color: '#667eea',
+                                            fontWeight: 'bold',
+                                            fontSize: '14px',
+                                            fontFamily: 'Kanit, sans-serif'
+                                        }
+                                    },
+                                    gridLineColor: 'rgba(102, 126, 234, 0.1)',
+                                    lineColor: 'rgba(102, 126, 234, 0.3)',
+                                    tickColor: 'rgba(102, 126, 234, 0.3)'
+                                },
 
-                          series: {
-                            colorByPoint: true, //ทำให้ เป็นสี ตามแท่ง
-                              
-                              borderWidth: 2,
-                              dataLabels: {
-                                  enabled: true,
-                                  //format: '{point.y:.1f}%', //แสดง%
-
-                                  style: {
-                                //color: '#fff',
-                                //borderColor: '#fff',
-                                //font: '11px Trebuchet MS, Verdana, sans-serif'
-                             },
-
-
-                              }
-
-                          }
-                      },
-
-                          //colors:["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"],//สำหรับเปลี่ยนสี
-
-                          xAxis: {
-                          //gridLineWidth: 1,
-                          labels: {
-                             style: {
-                                //color: '#fff',
-                                font: '11px Trebuchet MS, Verdana, sans-serif'
-                             }
-                          },
-                          title: {
-                            text: 'ชื่อสิทธิ',
-                             style: {
-                                //color: '#fff',
-                                fontWeight: 'bold',
-                                fontSize: '12px',
-                                fontFamily: 'Trebuchet MS, Verdana, sans-serif'
-
-                             }            
-                          }
-                       },
-
-
-
-
-
-                          yAxis: {
-                            labels: {
-                             style: {
-                                //color: '#fff',
-                                font: '11px Trebuchet MS, Verdana, sans-serif'
-                             }
-                          },
-                              allowDecimals: false,
-                              title: {
-                                  text: 'จำนวน',
-
-                                  style: {
-                              //color: '#fff'
-                              
-                                }
-
-
+                                legend: {
+                                    enabled: false // ซ่อน legend เพราะใช้ colorByPoint
+                                },
                                 
-                              }
-                          },
+                                tooltip: {
+                                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                    borderColor: '#667eea',
+                                    borderRadius: 10,
+                                    borderWidth: 2,
+                                    shadow: {
+                                        color: 'rgba(0, 0, 0, 0.2)',
+                                        offsetX: 3,
+                                        offsetY: 3,
+                                        opacity: 0.3,
+                                        width: 5
+                                    },
+                                    style: {
+                                        color: '#333',
+                                        fontSize: '14px',
+                                        fontFamily: 'Kanit, sans-serif'
+                                    },
+                                    formatter: function () {
+                                        return '<div style="text-align: center; padding: 5px;">' +
+                                              '<b style="color: #667eea; font-size: 16px;">' + this.point.name + '</b><br/>' +
+                                              '<span style="color: #333; font-size: 14px;">จำนวน: </span>' +
+                                              '<b style="color: #764ba2; font-size: 16px;">' + this.point.y + '</b>' +
+                                              '</div>';
+                                    }
+                                },
 
-                          legend: {
-                          itemStyle: {
+                                // เพิ่ม responsive design
+                                responsive: {
+                                    rules: [{
+                                        condition: {
+                                            maxWidth: 500
+                                        },
+                                        chartOptions: {
+                                            title: {
+                                                style: {
+                                                    fontSize: '18px'
+                                                }
+                                            },
+                                            plotOptions: {
+                                                series: {
+                                                    dataLabels: {
+                                                        style: {
+                                                            fontSize: '12px'
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }]
+                                }
+                            });
 
-                              //color: '#fff',
-                              fontWeight: 'bold'
-                          }
-                      },
-                         
-                          
-                          tooltip: {
+                            // เพิ่มเอฟเฟกต์ Loading
+                            $('#container').addClass('loading-chart');
+                            
+                            setTimeout(function() {
+                                $('#container').removeClass('loading-chart');
+                            }, 1000);
 
-                              formatter: function () {
-                                  return '<b>' + this.series.name + '</b><br/>' +
-                                      this.point.y + ' ' + this.point.name.toLowerCase();
-                              }
-                          }
-
-                      });
-                  });
+                            // เพิ่ม Animation เมื่อ Scroll
+                            $(window).scroll(function() {
+                                var chartPosition = $('#container').offset().top;
+                                var scrollPosition = $(window).scrollTop() + $(window).height();
+                                
+                                if (scrollPosition > chartPosition) {
+                                    $('#container').addClass('pulse');
+                                    setTimeout(function() {
+                                        $('#container').removeClass('pulse');
+                                    }, 2000);
+                                }
+                            });
+                        });
                   
                   </script>
 
@@ -228,6 +384,7 @@
   
   
   <?php include('footer2.php'); ?>
+  
   <script>
   $(function () {
   $(".datatable").DataTable();

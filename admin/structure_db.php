@@ -22,11 +22,13 @@ if ($structure == "add") {
 	// $s_name = mysqli_real_escape_string($conn,$_POST["s_name"]);
 	$st_code = $_POST['st_code'];
 	$st_name = $_POST['st_name'];
+	$st_shortname = $_POST['st_shortname'];
 	//sql insert
-    $q_structure = $conn->prepare("INSERT INTO structure_tbl (st_code, st_name)
-    						VALUES (:st_code, :st_name)");
+    $q_structure = $conn->prepare("INSERT INTO structure_tbl (st_code, st_name,st_shortname)
+    						VALUES (:st_code, :st_name, :st_shortname)");
     $q_structure->bindParam(':st_code', $st_code, PDO::PARAM_STR);
     $q_structure->bindParam(':st_name', $st_name , PDO::PARAM_STR);
+	$q_structure->bindParam(':st_shortname', $st_shortname , PDO::PARAM_STR);
     $result_structure = $q_structure->execute();
 
     if($result_structure){
@@ -48,13 +50,14 @@ if ($structure == "add") {
  	$st_id = $_POST['st_id'];
  	$st_code = $_POST['st_code'];
 	$st_name = $_POST['st_name'];
-
+	$st_shortname = $_POST['st_shortname'];
 
  	//sql update
-	$q_structure = $conn->prepare("UPDATE  structure_tbl SET st_code=:st_code, st_name=:st_name WHERE st_id=:st_id");
+	$q_structure = $conn->prepare("UPDATE  structure_tbl SET st_code=:st_code, st_name=:st_name, st_shortname=:st_shortname WHERE st_id=:st_id");
 	$q_structure->bindParam(':st_id', $st_id , PDO::PARAM_INT);
 	$q_structure->bindParam(':st_code', $st_code , PDO::PARAM_STR);
 	$q_structure->bindParam(':st_name', $st_name , PDO::PARAM_STR);
+	$q_structure->bindParam(':st_shortname', $st_shortname , PDO::PARAM_STR);
 	$q_structure->execute();
 
 	if($q_structure->rowCount() > 0){

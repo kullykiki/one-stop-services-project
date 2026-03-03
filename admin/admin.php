@@ -41,7 +41,10 @@
               //คิวรี่ข้อมูลมาแสดงในตาราง
               
               $query_admin = $conn->prepare("
-                SELECT* FROM member_tbl
+                SELECT* FROM member_tbl as m
+                inner join structure_tbl as s on m.ref_l_id = s.st_id
+                where mem_level = 1 or mem_level = 2 or mem_level = 3
+                order by ref_l_id asc
               
                
                 ");
@@ -57,7 +60,8 @@
                 <tr class="danger">
                   <th width="5%"><center>No.</center></th>
                   <th width="20%">name</th>
-                  <th width="20%">img</th>                 
+                  <th width="20%">img</th>
+                  <th width="30%">structure</th>                 
                   <th width="5%">edit</th>
                   <th width="5%">del</th>
                   
@@ -71,7 +75,7 @@
                   <td><?php echo @$l+=1; ?></td>
                   <td><?php echo $rs_admin['mem_name'];?></td>
                   <td><img width="30%" src="../mem_img/<?php echo $rs_admin['mem_img'];?>"></td>
-                  
+                  <td><?php echo $rs_admin['st_name'];?></td>
 
                   <td>
 
@@ -97,7 +101,7 @@
             e.preventDefault();
             const href = $(this).attr('href')
             Swal.fire({
-            imageUrl: '../logo_fordev22_2.png',
+            imageUrl: '../logo_oag.png',
             imageWidth: 250,
             //imageHeight: 100,
             title: 'Are you sure to delete?',
@@ -151,7 +155,7 @@
       <form action="admin_db.php" method="POST" enctype="multipart/form-data">
         
         <input type="hidden" name="admin" value="add">
-        <input type="hidden" name="ref_l_id" value="1">
+        <!--<input type="hidden" name="ref_l_id" value="1">-->
 
         <div class="modal-content">
           <div class="modal-header bg-dark">
@@ -182,6 +186,45 @@
             <div class="col-sm-10">
               <input type="text" name="mem_password" class="form-control" id="mem_password" placeholder="ใส่รหัสผ่านก่อนกดบันทึก" value="" required>
             </div>
+          </div>
+          <div class="form-group row">
+          <label for="" class="col-sm-2 col-form-label">ระดับผู้ใช้งาน</label>
+            <div class="col-sm-6">
+              <select name="mem_level" class="form-control select2" required>
+                <option value="" disabled selected>-เลือกกลุ่มผู้ใช้งาน-</option>
+                <option value="1">กลุ่มผู้ดูแลระบบระดับกรม</option>
+                <option value="2">กลุ่มผู้ดูแลสิทธิ์ได้รับมอบหมาย</option>
+                <option value="3">กลุ่มผู้ดูแลระบบระดับสำนัก</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group row">
+          <label for="" class="col-sm-2 col-form-label">สำนัก </label>
+                    <div class="col-sm-6">
+
+                      <?php
+                      //คิวรี่ข้อมูลมาแสดงในตาราง
+                      
+                      $q_st_2 = $conn->prepare("
+                        SELECT* FROM structure_tbl");
+                      $q_st_2->execute();
+                      $r_st_2 = $q_st_2->fetchAll();
+                     
+                      ?>  
+                      
+                      <select name="st_id_2" class="form-control select2" required>
+                        
+                      <option value="" disabled selected>-เลือกโครงสร้างสำนัก-</option>
+
+                      <?php foreach ($r_st_2 as $rst_2) {?>
+                          
+                        <option value="<?php echo $rst_2['st_id'];?>"><?php echo $rst_2['st_name'];?></option>
+
+                      <?php }?>
+                        
+                      </select>
+                      
+                    </div>
           </div>
           <div class="form-group row">
             <label for="" class="col-sm-2 col-form-label">img</label>
@@ -226,11 +269,9 @@
   //   "ordering": true,
   //   "info": true,
   //   "autoWidth": false,
-  // http://fordev22.com/
   // });
   });
   </script>
   
 </body>
 </html>
-<!-- http://fordev22.com/ -->

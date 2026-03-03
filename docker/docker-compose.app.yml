@@ -1,0 +1,22 @@
+name: report-app-remote
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/php/Dockerfile
+    container_name: report_web_remote
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ..:/var/www/html
+    environment:
+      TZ: ${TZ:-Asia/Bangkok}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APACHE_SERVER_NAME: ${APACHE_SERVER_NAME:-ams-new.audit.go.th}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT_INTERNAL:-3306}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+    restart: unless-stopped

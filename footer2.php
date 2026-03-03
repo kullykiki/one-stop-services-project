@@ -3,9 +3,9 @@
 
   <footer class="main-footer">
     <div class="float-right d-none d-sm-block">
-      <b>Version 1.10</b>
+      <b>Version 2.10</b>
     </div>
-    <strong>Copyright &copy; 2022 Report System ระบบจัดการสิทธ์สำนักงานการตรวจเงินแผ่นดิน</a>.</strong> All rights
+    <strong>Copyright &copy; 2024 Report System ระบบจัดการสิทธ์สำนักงานการตรวจเงินแผ่นดิน</a>.</strong> All rights
     reserved.
   </footer>
 

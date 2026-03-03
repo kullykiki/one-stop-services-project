@@ -1,5 +1,6 @@
-<?php $menu = "member";?>
-
+<?php $menu = "member";
+session_start();
+?>
 
 
 <?php include("header.php"); ?>
@@ -25,19 +26,72 @@
           <div class="col-md-12">
             <script src="http://code.jquery.com/jquery-latest.js"></script>
             <?php
-              //คิวรี่ข้อมูลมาแสดงในตาราง
-              
+            if($_SESSION['mem_level'] == 1 and $_SESSION['ref_l_id'] == 1){
+              //คิวรี่ข้อมูลมาแสดงในตาราง ทั้งหมด
               $query_personal = $conn->prepare("
                 SELECT* FROM personal_tbl AS p
                 INNER JOIN status_tbl AS s ON p.s_id = s.s_id
                 INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
                 INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
                 INNER JOIN type_tbl AS t ON p.t_id = t.t_id
-                ORDER BY t.t_code ASC
+                WHERE p_status = 'a'
+                ORDER BY st.st_code ASC
                 ");
               $query_personal->execute();
               $result_personal = $query_personal->fetchAll();
-             
+            }elseif($_SESSION['mem_level'] == 2 and $_SESSION['ref_l_id'] == 2){
+              //คิวรี่ข้อมูลมาแสดงในตาราง e-GP and New GFMIS Thai ACL
+              $query_personal = $conn->prepare("
+                SELECT* FROM personal_tbl AS p
+                INNER JOIN status_tbl AS s ON p.s_id = s.s_id
+                INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
+                INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
+                INNER JOIN type_tbl AS t ON p.t_id = t.t_id
+                WHERE t.t_id = 2 and p_status = 'a' or t.t_id = 3 or t.t_id = 4
+                ORDER BY st.st_code ASC
+                ");
+              $query_personal->execute();
+              $result_personal = $query_personal->fetchAll();
+            }elseif($_SESSION['mem_level'] == 2 and $_SESSION['ref_l_id'] == 4){
+              //คิวรี่ข้อมูลมาแสดงในตาราง ACL
+              $query_personal = $conn->prepare("
+                SELECT* FROM personal_tbl AS p
+                INNER JOIN status_tbl AS s ON p.s_id = s.s_id
+                INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
+                INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
+                INNER JOIN type_tbl AS t ON p.t_id = t.t_id
+                WHERE t.t_id = 4 and p_status = 'a'
+                ORDER BY st.st_code ASC
+                ");
+              $query_personal->execute();
+              $result_personal = $query_personal->fetchAll();
+            }elseif($_SESSION['mem_level'] == 2 and $_SESSION['ref_l_id'] == 8){
+              //คิวรี่ข้อมูลมาแสดงในตาราง Sao Linkage
+              $query_personal = $conn->prepare("
+                SELECT* FROM personal_tbl AS p
+                INNER JOIN status_tbl AS s ON p.s_id = s.s_id
+                INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
+                INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
+                INNER JOIN type_tbl AS t ON p.t_id = t.t_id
+                WHERE t.t_id = 8 and p_status = 'a'
+                ORDER BY st.st_code ASC
+                ");
+              $query_personal->execute();
+              $result_personal = $query_personal->fetchAll();
+            }elseif($_SESSION['mem_level'] == 2 and $_SESSION['ref_l_id'] == 9){
+              //คิวรี่ข้อมูลมาแสดงในตาราง New e-LAAS
+              $query_personal = $conn->prepare("
+                SELECT* FROM personal_tbl AS p
+                INNER JOIN status_tbl AS s ON p.s_id = s.s_id
+                INNER JOIN structure_tbl AS st ON p.st_id = st.st_id
+                INNER JOIN type_po_tbl AS tp ON p.tp_id = tp.tp_id
+                INNER JOIN type_tbl AS t ON p.t_id = t.t_id
+                WHERE t.t_id = 9 and p_status = 'a'
+                ORDER BY st.st_code ASC
+                ");
+              $query_personal->execute();
+              $result_personal = $query_personal->fetchAll();
+            }
             ?>
 
 
@@ -170,15 +224,15 @@
                      
                       ?>  
                       
-                      <select name="st_id" class="form-control" class="select2" required="">
-                        <option disabled>-Selectdata-</option>
+                      <select name="st_id" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                         <?php foreach ($r_st as $rst) {?>
                           
                       
-                        <option value="<?php echo $rst['st_id'];?>"><?php echo $rst['st_name'];?></option>
+                          <option value="<?php echo $rst['st_id'];?>"><?php echo $rst['st_name'];?></option>
 
-                      <?php }?>
+                        <?php }?>
                         
                       </select>
                       
@@ -200,13 +254,13 @@
                      
                       ?>  
                       
-                      <select name="t_id" class="form-control" class="select2" required="">
-                        <option >-Selectdata-</option>
+                      <select name="t_id" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                         <?php foreach ($r_t as $rt) {?>
                           
                       
-                        <option value="<?php echo $rt['t_id'];?>">รหัส :<?php echo $rt['t_code'];?> | ชื่อ :<?php echo $rt['t_name'];?></option>
+                        <option value="<?php echo $rt['t_id'];?>"><?php echo $rt['t_name'];?></option>
 
                       <?php }?>
                         
@@ -215,6 +269,16 @@
                     </div>
                   </div>
 
+                    <div class="form-group row" id="serialNumberField" style="display: none;">
+                      <div class="col-sm-12">
+                          <div class="form-group row">
+                              <label for="" class="col-sm-2 col-form-label">หมายเลข:ID </label>
+                              <div class="col-sm-10">
+                                  <input type="text" name="p_serial_number" class="form-control" id="p_serial_number" placeholder="กรุณาใส่หมายเลข:ID เฉพาะกรณีสิทธิ GFMIS/MIS/ACL" value="">
+                              </div>
+                          </div>
+                      </div>
+                    </div>
 
 
                   <div class="form-group row">
@@ -231,13 +295,13 @@
                      
                       ?>  
                       
-                      <select name="s_id" class="form-control" class="select2" required="">
-                        <option >-Selectdata-</option>
+                      <select name="s_id" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                         <?php foreach ($r_s as $rs) {?>
                           
                       
-                        <option value="<?php echo $rs['s_id'];?>">รหัส :<?php echo $rs['s_code'];?> | ชื่อ :<?php echo $rs['s_name'];?></option>
+                        <option value="<?php echo $rs['s_id'];?>"><?php echo $rs['s_name'];?></option>
 
                       <?php }?>
                         
@@ -260,13 +324,13 @@
                      
                       ?>  
                       
-                      <select name="tp_id" class="form-control" class="select2" required="">
-                        <option >-Selectdata-</option>
+                      <select name="tp_id" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                         <?php foreach ($r_tp as $rtp) {?>
                           
                       
-                        <option value="<?php echo $rtp['tp_id'];?>"> ชื่อ :<?php echo $rtp['tp_name'];?></option>
+                        <option value="<?php echo $rtp['tp_id'];?>"><?php echo $rtp['tp_name'];?></option>
 
                       <?php }?>
                         
@@ -283,8 +347,8 @@
 
                      
                       
-                      <select name="p_title_name" class="form-control" class="select2" required="">
-                        <option >-Selectdata-</option>
+                      <select name="p_title_name" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                        
                         <option value="นางสาว">นางสาว</option>  
@@ -304,8 +368,8 @@
 
                      
                       
-                      <select name="p_status" class="form-control" class="select2" required="">
-                        <option >-Selectdata-</option>
+                      <select name="p_status" class="form-control" class="select2" required>
+                        <option value="">-Selectdata-</option>
 
                        
                         <option value="a">ใช้งาน</option>  
@@ -325,14 +389,14 @@
             <div class="form-group row">
               <label for="" class="col-sm-2 col-form-label">ชื่อ</label>
               <div class="col-sm-10">
-                <input type="text" name="p_name" class="form-control" id="p_name" placeholder="" value="">
+                <input required type="text" name="p_name" class="form-control" id="p_name" placeholder="" value="">
               </div>
             </div>
 
             <div class="form-group row">
               <label for="" class="col-sm-2 col-form-label">นามสกุล</label>
               <div class="col-sm-10">
-                <input type="text" name="p_surname" class="form-control" id="p_surname" placeholder="" value="">
+                <input required type="text" name="p_surname" class="form-control" id="p_surname" placeholder="" value="">
               </div>
             </div>
 
@@ -340,7 +404,7 @@
             <div class="form-group row">
               <label for="" class="col-sm-2 col-form-label">ตำแหน่ง</label>
               <div class="col-sm-10">
-                <input type="text" name="p_position" class="form-control" id="p_position" placeholder="" value="">
+                <input required type="text" name="p_position" class="form-control" id="p_position" placeholder="" value="">
               </div>
             </div>
 
@@ -369,9 +433,7 @@
           </span>
           
           
-          
-          
-          
+
           
         </div>
         <div class="modal-footer">
@@ -399,6 +461,21 @@
   // });
   });
   </script>
-  
+
+<script>
+    document.querySelector('select[name="t_id"]').addEventListener('change', function() {
+        const serialNumberField = document.getElementById('serialNumberField');
+        const p_serial_number = document.getElementById('p_serial_number');
+        
+        if (this.value === '3' || this.value === '4' || this.value === '5') {
+            serialNumberField.style.display = 'block';
+            p_serial_number.setAttribute('required', 'required'); // ใส่ required ถ้าต้องการให้เป็นข้อมูลบังคับ
+        } else {
+            serialNumberField.style.display = 'none';
+            p_serial_number.removeAttribute('required'); // ลบ required ถ้าไม่เลือก 
+        }
+    });
+</script>
+
 </body>
 </html>

@@ -1,18 +1,20 @@
-<?php session_start();
-?>
+<?php require_once __DIR__ . '/../session_bootstrap.php'; ?>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>ระบบจัดการสิทธสำนักงานตรวจเงินแผ่นดิน</title>
+  <title>ระบบจัดการสิทธิสำนักงานการตรวจเงินแผ่นดิน</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="" href="../img1.png" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
   <!-- Ionicons -->
   <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  
     <!-- iCheck for checkboxes and radio inputs -->
   <link rel="stylesheet" href="../assets/icheck-bootstrap.min.css">
   <!-- DataTables -->
@@ -20,11 +22,22 @@
   <link rel="stylesheet" href="../assets/dataTables.bootstrap4.min.css">
   <link rel="stylesheet" href="../assets/responsive.bootstrap4.min.css">
   <link rel="stylesheet" href="../assets/buttons.bootstrap4.min.css">
+  
+  
+<!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
 
+<!-- jQuery และ Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- <link rel="stylesheet" href="../assets/dataTables.bootstrap4.css"> -->
-  <!-- overlayScrollbars -->
+  <!--custom CSS -->
   <link rel="stylesheet" href="../assets/adminlte.min.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+  <!-- เพิ่ม cache busting parameter ในไฟล์ HTML -->
+  <link rel="stylesheet" href="../assets/custom.css?v=1.1">
+
   <!-- Select2 -->
   <link rel="stylesheet" href="../assets/select2.min.css">
   <link rel="stylesheet" href="../assets/select2-bootstrap4.min.css">
@@ -39,12 +52,23 @@
   <!-- ckeditor -->
   <script src="../assets/ckeditor.js"></script>
 
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="sweetalert2.all.min.js"></script>
+  <script src="sweetalert2.min.js"></script>
+  <link rel="stylesheet" href="sweetalert2.min.css">
+
+  
+
+
   <style>
     body {
       font-family: 'Kanit', sans-serif;
       
       font-size: 14px;
     }
+    
   </style>
 
 
@@ -54,7 +78,19 @@
        display: none; /* ซ่อน  */
     }
   }
-</style>
+  </style>
+  <style>
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+    
+    #text-blink {
+      animation: blink 1s linear infinite;
+    }
+  </style>
+
 </head>
 
 
@@ -65,7 +101,7 @@
 //print_r($_SESSION);
 //exit();
 $m_level = $_SESSION['ref_l_id'];
-if($m_level != 1 AND $m_level != 2){
+if(empty($m_level)){
    Header("Location: ../index.php");
 }
 

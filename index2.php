@@ -1,7 +1,5 @@
 <?php $menu = "index2";?>
 
-
-
 <?php include("header.php"); ?>
 <!-- Content Header (Page header) -->
 <section class="content-header">
@@ -83,10 +81,14 @@
                           </tbody>
                   </table>
 
+                  <div class="float-right d-none d-sm-block">
+                    <?php
+                        echo "<b>จำนวนครั้งที่เข้ารับชม</b>"."<b> ".$_SESSION['countview']." ครั้ง</b>";
+                    ?>    
+                  </div>
 
                   <script>
 
-                  
                   $(function () {
                       
                       $('#container').highcharts({
@@ -96,7 +98,7 @@
                           },
 
                           credits: {
-                              text: 'กลุ่มพัฒนาข้อมูลสารสนเทศ',
+                              text: 'กลุ่มข้อมูลและมาตรฐานข้อมูลดิจิทัล',
                               //color: '#fff',
                           //enabled: false
                             },
